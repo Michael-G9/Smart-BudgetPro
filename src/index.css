@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-app-gradient: linear-gradient(135deg, #4F75FF 0%, #3D5EEF 100%);
+  --color-bottom-nav: #4F75FF;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@utility bg-app-gradient {
+  background: linear-gradient(135deg, #4F75FF 0%, #3D5EEF 100%);
+}
+
+@utility bg-bottom-nav {
+  background-color: #4F75FF;
+}
+
+body {
+  @apply antialiased transition-colors duration-300 bg-[#F8F9FE] text-slate-900;
+}
+
+body.dark {
+  @apply bg-slate-950 text-white;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.fab-option {
+  @apply flex items-center gap-3 bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-full px-4 py-2 shadow-lg active:scale-95 transition-all;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-800 rounded-full;
+}
